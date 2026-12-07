@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "project": "Aman (أمان) — scam link detector",
+    "created": "2026-12-08",
+    "method": "Extracted by eye from real screenshots in design/refs/. No content copied, only structure and visual language.",
+    "sources": [
+      { "file": "design/refs/01-linear-desktop.png", "site": "linear.app", "what": "near-black canvas, hairline borders instead of shadows, white primary button, muted grey secondary text, wide whitespace" },
+      { "file": "design/refs/02-linear-mobile.png", "site": "linear.app", "what": "same system at 390px: one column, tight display type, generous top space" },
+      { "file": "design/refs/03-stripe-desktop.png", "site": "stripe.com", "what": "display type at ~56px with tight leading, huge vertical rhythm, one saturated accent for the primary action" },
+      { "file": "design/refs/04-wise-desktop.png", "site": "wise.com", "what": "one dominant accent per surface, heavy display weight, clear single action above the fold" }
+    ]
+  },
+  "color": {
+    "bg": "#0A0B0D",
+    "surface": "#101216",
+    "surfaceRaised": "#15181D",
+    "line": "rgba(255,255,255,0.08)",
+    "lineStrong": "rgba(255,255,255,0.14)",
+    "text": "#E9EBEF",
+    "textDim": "#9BA1AC",
+    "textFaint": "#6C7280",
+    "accent": "#7B8CFF",
+    "accentInk": "#0A0B0D",
+    "ok": "#5ECFA4",
+    "warn": "#E7C464",
+    "bad": "#F0655C",
+    "notes": "Dark, single accent, verdict colour is the only other chroma. No gradients, no glass."
+  },
+  "typography": {
+    "family": "IBM Plex Sans Arabic",
+    "fallback": ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+    "weights": { "light": 300, "regular": 400, "medium": 500, "semibold": 600 },
+    "scale": {
+      "score": { "size": "clamp(56px, 15vw, 84px)", "weight": 600, "leading": 1, "tracking": "normal", "numeric": "tabular-nums" },
+      "display": { "size": "clamp(30px, 6.6vw, 52px)", "weight": 600, "leading": 1.22 },
+      "title": { "size": "20px", "weight": 500, "leading": 1.4 },
+      "body": { "size": "16px", "weight": 400, "leading": 1.65 },
+      "small": { "size": "14px", "weight": 400, "leading": 1.6 },
+      "micro": { "size": "13px", "weight": 400, "leading": 1.5 }
+    },
+    "notes": "Arabic script: no letter-spacing anywhere. Numbers stay Latin and tabular."
+  },
+  "space": { "xs": 4, "sm": 8, "md": 12, "base": 16, "lg": 24, "xl": 32, "2xl": 48, "3xl": 64, "4xl": 96 },
+  "layout": {
+    "contentMax": 760,
+    "heroMax": 900,
+    "gutters": 20,
+    "sectionGap": { "mobile": 48, "desktop": 96 },
+    "breakpoint": 720,
+    "notes": "Mobile first. One column everywhere. Nothing side by side except label/points inside a row."
+  },
+  "radius": { "sm": 8, "md": 12, "lg": 16, "pill": 999 },
+  "border": { "hairline": "1px solid rgba(255,255,255,0.08)", "strong": "1px solid rgba(255,255,255,0.14)" },
+  "shadow": { "none": "none", "raised": "0 8px 24px rgba(0,0,0,0.45)" },
+  "motion": {
+    "duration": { "fast": 120, "base": 180, "slow": 600 },
+    "easing": "cubic-bezier(0.2, 0.7, 0.3, 1)",
+    "stagger": 40,
+    "notes": "Only score fill and row fade. prefers-reduced-motion removes all of it."
+  },
+  "components": {
+    "buttonPrimary": { "bg": "text", "fg": "bg", "height": 44, "paddingInline": 20, "radius": 10, "weight": 500 },
+    "buttonAccent": { "bg": "accent", "fg": "accentInk", "height": 44, "paddingInline": 20, "radius": 10 },
+    "buttonGhost": { "bg": "transparent", "fg": "textDim", "border": "hairline", "height": 44, "radius": 10 },
+    "input": { "bg": "surface", "fg": "text", "border": "hairline", "height": 52, "radius": 12, "paddingInline": 16 },
+    "scoreBar": { "height": 4, "radius": 2, "track": "line", "fill": "verdict colour" },
+    "signalRow": { "separator": "hairline", "dot": 8, "paddingBlock": 16, "pointsAlign": "end" },
+    "panel": { "bg": "surface", "border": "hairline", "radius": 16, "padding": 24 }
+  },
+  "principles": [
+    "The number and the verdict are the hero; everything else is quiet.",
+    "Hairlines instead of cards, whitespace instead of decoration.",
+    "One accent, one primary action per screen.",
+    "Colour only carries meaning (verdict), never decoration."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "aman",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aman (أمان) — paste a link, get a 0-100 scam risk score with the reasons behind it.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "license": "MIT"
+}

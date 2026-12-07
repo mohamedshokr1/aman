@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" fill="none" role="img" aria-label="Aman — scam link detector">
+  <rect width="1200" height="280" fill="#0A0B0D"/>
+  <rect x="0.5" y="0.5" width="1199" height="279" stroke="#1D2027"/>
+
+  <g transform="translate(1040,74)">
+    <path d="M48 0 6 15.6v34.9C6 77.4 24.6 97.5 48 106c23.4-8.5 42-28.6 42-55.5V15.6L48 0Z" stroke="#E9EBEF" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m31 51 12 12 22-24" stroke="#5ECFA4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="960" y="128" fill="#E9EBEF" font-family="'IBM Plex Sans Arabic',system-ui,sans-serif" font-size="56" font-weight="600" text-anchor="end" direction="rtl">أمان</text>
+  <text x="960" y="172" fill="#9BA1AC" font-family="'IBM Plex Sans Arabic',system-ui,sans-serif" font-size="21" text-anchor="end" direction="rtl">افحص اللينك قبل ما تدوس</text>
+
+  <line x1="80" y1="196" x2="1120" y2="196" stroke="#1D2027"/>
+  <text x="80" y="150" fill="#E9EBEF" font-family="'IBM Plex Sans Arabic',system-ui,sans-serif" font-size="24" font-weight="500">Aman — scam link detector</text>
+  <text x="80" y="180" fill="#6C7280" font-family="'IBM Plex Sans Arabic',system-ui,sans-serif" font-size="17">Paste a link, get a 0-100 risk score and the reasons behind it.</text>
+  <text x="80" y="240" fill="#4A505C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16">aman.fkdc60.workers.dev</text>
+  <text x="1120" y="240" fill="#4A505C" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" text-anchor="end">RDAP · DNS · heuristics</text>
+</svg>
