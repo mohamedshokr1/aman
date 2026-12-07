@@ -23,7 +23,7 @@ Five signals, each with a weight. The score is their sum, capped at 100.
 
 | Signal | Weight | What it actually reads |
 | --- | --- | --- |
-| Domain age | 30 | The registration date from the registry's own RDAP service, found through the IANA RDAP bootstrap. Under 30 days scores 26, under 90 scores 18, under a year scores 6. |
+| Domain age | 30 | The registration date from the registry's own RDAP service, found through the IANA RDAP bootstrap. Under 30 days scores 26, under 90 scores 18, under 180 scores 12, under a year scores 6. |
 | Brand similarity | 30 | The registrable domain against 30 brands that show up in Egyptian scam traffic (banks, wallets, telecoms, marketplaces, delivery). Exact name on another TLD, brand name inside the domain, brand in a subdomain, or 1-2 character edits after homoglyph folding (`0`→`o`, `1`→`l`, `rn`→`m`). |
 | Hosting | 15 | The A record, then the ASN holder from RIPE NCC's prefix overview. 12 points for free-subdomain hosts (pages.dev, workers.dev, blogspot, wixsite...), 6 for cheap cloud/VPS where nobody verifies who you are. |
 | Link shorteners | 18 | A fixed list of shorteners (bit.ly, t.co, cutt.ly, tinyurl...). The destination is hidden, and Aman will not open it to find out. |
@@ -112,7 +112,7 @@ MIT — see [LICENSE](LICENSE).
 
 | العلامة | الوزن | بيقرأ إيه فعليًا |
 | --- | --- | --- |
-| عمر الدومين | ٣٠ | تاريخ التسجيل من سجل النطاقات الرسمي، عن طريق دليل IANA. أقل من ٣٠ يوم = ٢٦، أقل من ٩٠ = ١٨، أقل من سنة = ٦. |
+| عمر الدومين | ٣٠ | تاريخ التسجيل من سجل النطاقات الرسمي، عن طريق دليل IANA. أقل من ٣٠ يوم = ٢٦، أقل من ٩٠ = ١٨، أقل من ١٨٠ = ١٢، أقل من سنة = ٦. |
 | التشابه مع مواقع معروفة | ٣٠ | مقارنة اسم الدومين بـ٣٠ اسم مشهور في مصر (بنوك، محافظ، اتصالات، متاجر، شحن). نفس الاسم بامتداد تاني، أو الاسم جوه الدومين، أو الاسم في جزء فرعي، أو فرق حرف أو اتنين بعد توحيد الحروف المتشابهة. |
 | الاستضافة | ١٥ | عنوان IP، وبعده اسم الشركة المالكة للسيرفر. ١٢ نقطة لاستضافة مجانية بتدي أي حد موقع من غير تحقق، و٦ لسيرفرات سحابية رخيصة. |
 | اختصار اللينك | ١٨ | قائمة مختصرات معروفة (bit.ly وأمثالها). الوجهة مخفية، وأمان مش هيفتحها عشان يعرفها. |
