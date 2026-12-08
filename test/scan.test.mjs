@@ -183,3 +183,11 @@ test('a full report always carries five weighted signals', async () => {
   }
   assert.ok(report.score <= 100);
 });
+
+test('three letter bank brands match as whole tokens only', async () => {
+  const hit = await analyze('https://nbe-egypt.online/login', deps());
+  assert.equal(hit.signals.find((s) => s.id === 'typosquat').points, 30);
+
+  const miss = await analyze('https://cibersecurity-blog.com/', deps());
+  assert.equal(miss.signals.find((s) => s.id === 'typosquat').points, 0);
+});

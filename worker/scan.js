@@ -68,6 +68,8 @@ const BRANDS = [
   { key: 'microsoft', label: 'Microsoft', domain: 'microsoft.com' },
   { key: 'netflix', label: 'Netflix', domain: 'netflix.com' },
   { key: 'steam', label: 'Steam', domain: 'steampowered.com' },
+  { key: 'careem', label: 'Careem', domain: 'careem.com' },
+  { key: 'btech', label: 'B.TECH', domain: 'btech.com' },
 ];
 
 const KEYWORD_GROUPS = [
@@ -341,7 +343,11 @@ function typosquatSignal(parsed) {
     const brandLabel = brandParts.label;
     const brandInSubdomain = parsed.subdomain
       && normalizeHomoglyphs(parsed.subdomain).split('.').includes(brandLabel);
-    const brandInside = normalizedLabel.includes(brandLabel) && brandLabel.length >= 4;
+    // Short brand names (nbe, cib, qnb) only count as whole tokens, so "cib" never
+    // fires inside a word like "cibersecurity".
+    const tokens = normalizedLabel.split(/[-_.]+/).filter(Boolean);
+    const tokenHit = brandLabel.length >= 3 && tokens.includes(brandLabel);
+    const brandInside = tokenHit || (normalizedLabel.includes(brandLabel) && brandLabel.length >= 4);
     const distance = levenshtein(normalizedLabel, brandLabel);
     const sameNameOtherTld = normalizedLabel === brandLabel;
 
