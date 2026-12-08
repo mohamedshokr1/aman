@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://aman.fkdc60.workers.dev/"><img src="docs/desktop.png" alt="Aman on desktop" width="640"></a>
+  &nbsp;&nbsp;
+  <a href="https://aman.fkdc60.workers.dev/"><img src="docs/mobile.png" alt="Aman on mobile" width="188"></a>
+</p>
+
 <img src="assets/header.svg" alt="Aman — scam link detector" width="100%">
 
 # Aman (أمان)
