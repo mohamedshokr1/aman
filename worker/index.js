@@ -1,10 +1,11 @@
 import { analyze, lookupNetwork, lookupRegistration, resolveAddress, splitHost } from './scan.js';
 import { landingPage, toolPage, notFoundPage } from './pages.js';
+import { FONTS } from './fonts.js';
 
 const CSP = [
   "default-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  'font-src https://fonts.gstatic.com',
+  "style-src 'self' 'unsafe-inline'",
+  'font-src \'self\'',
   "img-src 'self' data:",
   "script-src 'self' 'unsafe-inline'",
   "connect-src 'self'",
@@ -61,6 +62,17 @@ export default {
 
     if (url.pathname === '/' || url.pathname === '/index.html') return html(landingPage());
     if (url.pathname === '/check' || url.pathname === '/check/') return html(toolPage());
+    if (url.pathname.startsWith('/f/')) {
+      const b64 = FONTS[url.pathname.slice(3)];
+      if (b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Response(bytes, { headers: { 'content-type': 'font/woff2', 'cache-control': 'public, max-age=31536000, immutable' } });
+      }
+      return new Response('Not found', { status: 404 });
+    }
+
     if (url.pathname === '/healthz') return json({ ok: true, service: 'aman' });
 
     if (url.pathname === '/api/debug') {
